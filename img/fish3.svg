@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#fff8ec"/>
+  <ellipse cx="200" cy="216" rx="116" ry="98" fill="#ffc86b"/>
+  <path d="M306 212 q54 -46 42 4 q-6 36 -42 32 z" fill="#f5b343"/>
+  <circle cx="154" cy="192" r="14" fill="#3a2b30"/><circle cx="158" cy="188" r="4" fill="#fff"/>
+  <circle cx="200" cy="192" r="14" fill="#3a2b30"/><circle cx="204" cy="188" r="4" fill="#fff"/>
+  <path d="M164 242 l16 -10 l0 20 z" fill="#c76b2a"/>
+  <path d="M236 242 l-16 -10 l0 20 z" fill="#c76b2a"/>
+  <circle cx="130" cy="232" r="16" fill="#ff9a8b" opacity=".7"/>
+  <circle cx="220" cy="232" r="16" fill="#ff9a8b" opacity=".7"/>
+  <path d="M200 108 q-16 -36 -36 -22 q6 20 22 28" fill="#f5b343"/>
+  <text x="200" y="368" font-size="19" text-anchor="middle" fill="#b07a2f" font-family="-apple-system,system-ui">大肥鱼 · 不高兴</text>
+</svg>

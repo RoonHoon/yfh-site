@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f3fbf5"/>
+  <ellipse cx="200" cy="220" rx="120" ry="96" fill="#9fdda8"/>
+  <path d="M314 214 q52 -46 40 4 q-6 36 -40 32 z" fill="#79c985"/>
+  <circle cx="156" cy="196" r="13" fill="#26402c"/><circle cx="160" cy="192" r="4" fill="#fff"/>
+  <circle cx="202" cy="196" r="13" fill="#26402c"/><circle cx="206" cy="192" r="4" fill="#fff"/>
+  <path d="M164 238 q32 22 62 -2" stroke="#26402c" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M268 300 q14 22 34 10" stroke="#5fae6c" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <text x="200" y="372" font-size="19" text-anchor="middle" fill="#4b8a56" font-family="-apple-system,system-ui">大肥鱼 · 笑给你看</text>
+</svg>

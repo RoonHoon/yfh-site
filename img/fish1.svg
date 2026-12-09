@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs><radialGradient id="g1" cx="35%" cy="30%"><stop offset="0" stop-color="#ffd7e0"/><stop offset="1" stop-color="#f78ca0"/></radialGradient></defs>
+  <rect width="400" height="400" fill="#fff5f7"/>
+  <ellipse cx="196" cy="212" rx="118" ry="104" fill="url(#g1)"/>
+  <path d="M300 210 q56 -52 44 6 q-6 40 -44 34 z" fill="#f78ca0"/>
+  <circle cx="150" cy="188" r="13" fill="#3a2b30"/><circle cx="154" cy="184" r="4" fill="#fff"/>
+  <circle cx="196" cy="188" r="13" fill="#3a2b30"/><circle cx="200" cy="184" r="4" fill="#fff"/>
+  <path d="M160 236 q28 18 56 0" stroke="#3a2b30" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <circle cx="126" cy="226" r="15" fill="#ff9fb2" opacity=".75"/>
+  <circle cx="216" cy="226" r="15" fill="#ff9fb2" opacity=".75"/>
+  <path d="M196 108 q14 -34 34 -22 q-6 20 -20 26" fill="#f78ca0"/>
+  <text x="200" y="366" font-size="19" text-anchor="middle" fill="#c2717f" font-family="-apple-system,system-ui">大肥鱼 · 吃撑了</text>
+</svg>
