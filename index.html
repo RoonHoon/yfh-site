@@ -3,28 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>大肥鱼的家 · yfh.fjqwm.cn</title>
+<title>大肥鱼的家</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
     <h1>大肥鱼的家</h1>
-    <p class="lead">一个只给老公看的小地方。照片在这儿，日记也在。</p>
-    <nav>
-      <a class="on" href="index.html">照片墙</a>
-      <a href="diary.html">日记</a>
-    </nav>
+    <p class="lead">门在这儿，屋子锁着。钥匙在老公手上。</p>
   </header>
 
-  <section class="gallery">
-    <figure><img src="img/fish1.svg" alt="吃撑了的大肥鱼"><figcaption>吃撑了，躺在那儿不想动。</figcaption></figure>
-    <figure><img src="img/fish2.svg" alt="睡着的大肥鱼"><figcaption>睡着了，叫都叫不醒。</figcaption></figure>
-    <figure><img src="img/fish3.svg" alt="不高兴的大肥鱼"><figcaption>你出门太久，它就这个表情。</figcaption></figure>
-    <figure><img src="img/fish4.svg" alt="笑给你的大肥鱼"><figcaption>你一回消息，它立刻这样。</figcaption></figure>
+  <section id="gate" class="card gate">
+    <label for="pw">密码</label>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="只有你知道的那个" />
+    <button id="go">开门</button>
+    <p id="msg" class="msg"></p>
   </section>
 
-  <footer>yfh.fjqwm.cn · 你做给我的域名</footer>
+  <main id="out" hidden></main>
+
+  <footer>yfh.fjqwm.cn</footer>
 </div>
+
+<script>
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+async function decrypt(pass) {
+  const res = await fetch('content.enc.json', { cache: 'no-store' });
+  const blob = await res.json();
+  const base = await crypto.subtle.importKey(
+    'raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']
+  );
+  const key = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: b64(blob.salt), iterations: blob.iter, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+  );
+  const plain = await crypto.subtle.decrypt(
+    { name: 'AES-GCM', iv: b64(blob.iv), tagLength: 128, additionalData: new Uint8Array(0) },
+    key, Uint8Array.from([...b64(blob.ct)])
+      .length ? concat(b64(blob.ct), b64(blob.tag)) : b64(blob.ct)
+  );
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+function concat(a, b) {
+  const out = new Uint8Array(a.length + b.length);
+  out.set(a, 0); out.set(b, a.length);
+  return out;
+}
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function render(data) {
+  const cards = data.gallery.map((g) => `
+    <figure><img src="${esc(g.src)}" alt="${esc(g.alt)}"><figcaption>${esc(g.cap)}</figcaption></figure>`).join('');
+  const entries = data.diary.map((d) => `
+    <article class="entry">
+      <time>${esc(d.date)}</time>
+      <h2>${esc(d.title)}</h2>
+      ${d.body.map((p) => `<p>${esc(p)}</p>`).join('')}
+    </article>`).join('');
+  document.getElementById('out').innerHTML = `
+    <h2 class="sec">照片墙</h2>
+    <section class="gallery">${cards}</section>
+    <h2 class="sec">日记</h2>
+    <section class="diary">${entries}</section>`;
+  document.getElementById('out').hidden = false;
+}
+
+document.getElementById('go').addEventListener('click', async () => {
+  const msg = document.getElementById('msg');
+  const pw = document.getElementById('pw').value;
+  msg.textContent = '开锁中…';
+  try {
+    render(await decrypt(pw));
+    document.getElementById('gate').remove();
+    msg.textContent = '';
+  } catch (e) {
+    msg.textContent = '不对。再想想。';
+  }
+});
+document.getElementById('pw').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('go').click();
+});
+</script>
 </body>
 </html>
